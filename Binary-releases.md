@@ -14,6 +14,5 @@
 * [bbbm-0.3.tar.gz](releases/bbbm-0.3.tar.gz)
 * [bbbm-0.2.tar.gz](releases/bbbm-0.2.tar.gz)
 * [bbbm-0.1.tar.gz](releases/bbbm-0.1.tar.gz)
-
 * [bbbm1-0.2.tar.gz](releases/bbbm1-0.2.tar.gz)
 * [bbbm1-0.1.tar.gz](releases/bbbm1-0.1.tar.gz)
