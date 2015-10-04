@@ -1,13 +1,13 @@
-**Q: How do I set a background image / view an image?**
+#### Q: How do I set a background image / view an image?
 
 **A:** Right click on the image, then choose Set or View. What will happen depends on the commands set (see the next three questions).  
 Double clicking on an image will also call the Set command.
 
-**Q: How do I change the view / set command?**
+#### Q: How do I change the view / set command?
 
 **A:** Open the Tools | Options menu item, or press ALT+P. Then change the command, and press OK.
 
-**Q: What do these options mean?**
+#### Q: What do these options mean?
 
 **A:** There are 2 tabs, _General_ and _Commands_. The first has 6 options:
 * _set_command_ is used when Set is selected from the popup menu or an image is double clicked, and with the Random background option.
@@ -24,22 +24,22 @@ See the [Blackbox](http://blackboxwm.sourceforge.net/) documentation for more in
 
 Click [here](bbbm.cfg) for an example configuration file.
 
-**Q: What should I use for the set command?**
+#### Q: What should I use for the set command?
 
 **A:** It depends on your window manager:
 * Blackbox: `bsetbg`
 * Gnome 2: `gconftool-2 -t str -s /desktop/gnome/background/picture_filename`
 * Gnome 3: `gsettings set org.gnome.desktop.background picture-uri "file://%1"`
 
-**Q: How do I remove an image?**
+#### Q: How do I remove an image?
 
 **A:** Right click on the image, then choose Delete. Pressing the Delete button on the keyboard will not work.
 
-**Q: What do collection files look like?**
+#### Q: What do collection files look like?
 
 **A:** A collection file is a plain text file with on the first line an image filename, on the second line that image's description, on the third line another image filename, etc. The last image description may be omitted; the description will equal the filename.
 
-**Q: What is the image description for?**
+#### Q: What is the image description for?
 
 **A:** The image description is shown in the statusbar when the mouse is over the image, but more importantly, this is the description you will see on the created Blackbox background submenu. Such a submenu will look like this:
 
@@ -47,15 +47,15 @@ Click [here](bbbm.cfg) for an example configuration file.
 >  [exec] (description) {set_command filename}
 >  [exec] (description) {set_command filename}</pre>
 
-**Q: How do I include such a submenu?**
+#### Q: How do I include such a submenu?
 
 **A:** See the [Blackbox](http://blackboxwm.sourceforge.net/) documentation for more information.
 
-**Q: What's the use of the list of images?**
+#### Q: What's the use of the list of images?
 
 **A:** You decide. I myself use it as input for a little script I wrote earlier to set a random background, but you can use it for anything.
 
-**Q: 10 extra commands is not enough for me. How do I add more?**
+#### Q: 10 extra commands is not enough for me. How do I add more?
 
 **A:** This is a compile time option. To change it, edit _options.h_ in the _src_ directory. Change the value after _MAX_COMMANDS_ to whatever you need, and recompile bbbm.
 
@@ -69,7 +69,7 @@ The other compile time options can be changed this way too:
 * _MAX_HEIGHT_ is the maximum thumbnail height. The default setting is the screen height; do not make it larger. It should not be enclosed in double quotes.
 * _MAX_COLS_ is the maximum number of columns of thumbnails. It should not be enclosed in double quotes.
 
-**Q: Why the rewrite in C?**
+#### Q: Why the rewrite in C?
 
 **A:** At the time bbbm 0.1 was released, I was already thinking about rewriting it to C, but I had no valid reason; I would be doing it for the rewrite only.
 
