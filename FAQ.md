@@ -1,28 +1,28 @@
-#### Q: How do I set a background image / view an image?
+#### Q: How do I set a background image?
 
-Right click on the image, then choose Set or View. What will happen depends on the commands set (see the next three questions).  
-Double clicking on an image will also call the Set command.
+Right click on the image, then choose `Set`. Alternatively, double click on an image.  
+Using `Tools` | `Random Background` you can also set a random image as the background image.
 
-#### Q: How do I change the view / set command?
+Note that these will call the background set command. It is up to this command to actually set the background.
 
-Open the Tools | Options menu item, or press ALT+P. Then change the command, and press OK.
+#### Q: How do I change the set command?
+
+Select `Tools` | `Options`. Then change the background set command, and press OK.  
+See [What Should I use for the set command?](#q-what-should-i-use-for-the-set-command) for possible commands.
 
 #### Q: What do these options mean?
 
-There are 2 tabs, _General_ and _Commands_. The first has 6 options (values between parentheses mark the keys in the configuration file):
-* "Set command" (_set_command_) is used when Set is selected from the popup menu or an image is double clicked, and with the Random background option.
-* "View command" (_view_command_) is used when View is selected from the popup menu.
-* "Thumbnail size" (_thumb_size_) is the size (WxH) of the thumbnails.
-* "Thumbnail columns" (_thumb_cols_) indicates the number of columns of thumbnails.
-* "Use filename as label" (_filename_label_) is a boolean (valid values: TRUE / FALSE) that indicates whether the base name of the current file should be used as the label of created Blackbox menus.
-* "Use filename as title" (_filename_title_) is a boolean (valid values: TRUE / FALSE) that indicates whether the base name of the current file should be used as the title of created Blackbox menus.
+There are 2 tabs, `General` and `Commands`. The first has 5 options:
+* `Set command` is used when `Set` is selected from the popup menu or an image is double clicked, and with the random background option.
+* `Thumbnail size` is the size (WxH) of the thumbnails shown in the main screen.
+* `Thumbnail columns` indicates the number of columns of thumbnails in the main screen.
+* `Use filename as label` indicates whether or not the base name of the current collection file should be used as the label of created Blackbox menus.
+* `Use filename as title` indicates whether or not the base name of the current collection file should be used as the title of created Blackbox menus.
 
-The second tab has a table for extra commands. These commands are shown on the right click context menus for the images. The right fields in the table are for the commands to execute. The left fields are optional, for the labels to show in the context menus. If absent the command itself is shown.
+The second tab has a table for extra commands. These commands are shown on the right click context menus for the images. The right fields in the table are for the commands to execute. The left fields are optional, for the labels to show in the context menus. If absent the command itself is shown. To add a command, just click on the add button (+). To remove an existing command, just click on the delete button behind the command (trash can).
 
-All commands have _%1_ replaced with the image filename. If there is no _%1_, the image filename will be appended to the command as before.  
+All commands (including the background set command) have `%1` replaced with the image filename. If there is no `%1`, the image filename will be appended to the command (enclosed in double quotes to support long filenames).  
 See the [Blackbox](http://blackboxwm.sourceforge.net/) documentation for more information about the label and title of Blackbox menus.
-
-Click [here](bbbm.cfg) for an example configuration file.
 
 #### Q: What should I use for the set command?
 
@@ -31,9 +31,28 @@ It depends on your window manager:
 * Gnome 2: `gconftool-2 -t str -s /desktop/gnome/background/picture_filename`
 * Gnome 3: `gsettings set org.gnome.desktop.background picture-uri "file://%1"`
 
+#### Q: How do I add images?
+
+* Select `Edit` | `Add Images` to select one or more images to add.
+* Select `Edit` | `Add Directory` to select a directory. All images from this directory will be added.
+* Select `Edit` | `Add Collections` to select one or more bbbm collection files.
+* Select `Edit` | `Add Image Lists` to select one or more image lists, with one image file per line.
+* Right click on an image and select `Insert Images` to select one or more images to import. These images will be inserted after the selected image.
+
+Except when adding collections, the added images will have their full filenames as description.
+
+#### Q: How do I reorder the images?
+
+There are three possibilities:
+* Select `Edit` | `Sort on Filename` to sort all images on filename. This will be the full filename, including path.
+* Select `Edit` | `Sort on Description` to sort all images on description.
+* Right click on any images, select `Move Back` or `Move Forward` and enter the number of positions to move back or forward.
+
+I'm thinking about allowing reordering through drag/drop functionality. If you can give me technical hints just let me know.
+
 #### Q: How do I remove an image?
 
-Right click on the image, then choose Delete. Pressing the Delete button on the keyboard will not work.
+Right click on the image, then choose `Delete`. Pressing the Delete button on the keyboard will not work.
 
 #### Q: What do collection files look like?
 
@@ -41,13 +60,13 @@ A collection file is a plain text file with on the first line an image filename,
 
 #### Q: What is the image description for?
 
-The image description is shown in the statusbar when the mouse is over the image, but more importantly, this is the description you will see on the created Blackbox background submenu. Such a submenu will look like this:
+The image description is shown in the status bar when the mouse is over the image, but more importantly, this is the description you will see on the created Blackbox background sub menu. Such a sub menu will look like this:
 
 > <pre>[submenu] (Backgrounds)
 >  [exec] (description) {set_command filename}
 >  [exec] (description) {set_command filename}</pre>
 
-#### Q: How do I include such a submenu?
+#### Q: How do I include such a sub menu?
 
 See the [Blackbox](http://blackboxwm.sourceforge.net/) documentation for more information.
 
@@ -55,21 +74,21 @@ See the [Blackbox](http://blackboxwm.sourceforge.net/) documentation for more in
 
 You decide. I myself use it as input for a little script I wrote earlier to set a random background, but you can use it for anything.
 
-#### Q: 10 extra commands is not enough for me. How do I add more?
+#### Q: Why use XML for configuration?
 
-This is a compile time option. To change it, edit _options.h_ in the _src_ directory. Change the value after _MAX_COMMANDS_ to whatever you need, and recompile bbbm.
+Before bbbm 0.8, there was only a fixed number of possible commands. That meant that when reading the configuration, I could check if the keys were one of the expected command keys. The dynamic number of commands introduced in bbbm 0.8 made this approach difficult. XML can more easily express lists of unspecified lengths, which made it a better choice for the bbbm confguration.
 
-The other compile time options can be changed this way too:
-* _SET_COMMAND_ is the default Set command. It must be enclosed in double quotes.
-* _VIEW_COMMAND_ is the default View command. It must be enclosed in double quotes.
-* _THUMB_WIDTH_ is the default thumbnail width. It should be at least 1, and not be enclosed in double quotes.
-* _THUMB_HEIGHT_ is the default thumbnail height. It should be at least 1, and not be enclosed in double quotes.
-* _THUMB_COLS_ is the default number of columns of thumbnails. It should be at least 1, and not be enclosed in double quotes.
-* _MAX_WIDTH_ is the maximum thumbnail width. The default setting is the screen width; do not make it larger. It should not be enclosed in double quotes.
-* _MAX_HEIGHT_ is the maximum thumbnail height. The default setting is the screen height; do not make it larger. It should not be enclosed in double quotes.
-* _MAX_COLS_ is the maximum number of columns of thumbnails. It should not be enclosed in double quotes.
+#### Q: How does the configuration migration tool work?
 
-#### Q: Why the rewrite in C?
+Just run `tools/migrate.py` from the unpacked .tar.gz file and it will convert the existing bbbm configuration file `~/.bbbm/bbbm.cfg` into new bbbm configuration file `~/.bbbm/bbbm.xml`. (The existing configuration file will not be removed.) It's possible to change the input and/or output files; run `tools/migrate.py -h` to see the possibilities.
+
+#### Q: Why allow a different configuration file?
+
+Using the `-c <config_file>` option you can specify a specific configuration file for bbbm. This can be used to use bbbm on systems with multiple window managers, each with its own background set command.
+
+Alternatively a custom background set command can identity the current window manager and determine which command to use to set the background. You'd need to write such a command yourself though.
+
+#### Q: Why the rewrite in C after bbbm 0.2?
 
 At the time bbbm 0.1 was released, I was already thinking about rewriting it to C, but I had no valid reason; I would be doing it for the rewrite only.
 
